@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harvard Architecture Simulation</title>
+  <link rel="stylesheet" href="harvard.css" />
+</head>
+<body>
+  <header class="top-header">
+    <button class="back-btn" onclick="window.location.href='../index.html'">← Back</button>
+    <h1 class="title">Harvard Architecture Simulation</h1>
+    <div class="header-right">
+      <button id="playHeaderBtn" class="control-btn" title="Play">Play</button>
+      <button id="stopHeaderBtn" class="control-btn" title="Stop">Stop</button>
+      <button id="infoBtn" class="icon-btn" title="Info">ℹ️</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Three-column layout: Instruction Input | CPU + Buses | Memory Unit -->
+    <div class="simulation-wrapper">
+      <!-- LEFT: Instruction Memory + Input -->
+      <div class="left-column">
+        <div class="card instruction-panel">
+          <div class="panel-head">
+            <h3>Instruction Memory</h3>
+            <button id="helpBtn" class="small-icon" title="Help">?</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="instruction-table">
+              <thead>
+                  <tr><th>Address</th><th>Instruction</th><th>Action</th></tr>
+              </thead>
+              <tbody id="instrMemoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Instruction Input Panel (from von.html) -->
+        <div class="card instruction-input-panel" id="instructionPanel">
+          <div class="panel-head">
+            <h3>Instruction Input</h3>
+          </div>
+          <textarea id="instructionInput" placeholder="One instruction per line. Examples:MOV R1, #5   ADD R3, R1, R2"></textarea>
+          <div class="input-actions">
+            <button id="loadInstructionBtn" class="btn">Load</button>
+            <button id="clearInstructionBtn" class="btn ghost">Clear</button>
+          </div>
+        </div>
+      </div>
+<!-- Connecting lines from Instruction Memory to CPU -->
+<div id="instrToCpuRed" class="connect-line red-line"></div>
+<div id="instrToCpuYellow" class="connect-line yellow-line"></div>
+
+      <!-- CENTER: Buses + CPU + Task Record -->
+      <div class="center-column">
+          <!-- Side-by-side Address and Data Buses -->
+          <div class="buses-row-duo">
+            <div class="bus-segment-duo">
+              <span class="bus-label-duo">Address Bus</span>
+              <div id="addrLine" class="addr-bus-line"></div>
+            </div>
+            <div class="bus-segment-duo">
+              <span class="bus-label-duo">Data Bus</span>
+              <div id="dataLine" class="data-bus-line"></div>
+            </div>
+          </div>
+
+          <!-- CPU Card -->
+          <article class="card cpu-card" id="cpuCard">
+          <h2>Central Processing Unit (CPU)</h2>
+          <div class="registers">
+            <div class="gen-regs-row">
+              <div class="reg-row">
+                <label>R1</label><input id="r1" value="0" readonly>
+              </div>
+              <div class="reg-row">
+                <label>R2</label><input id="r2" value="0" readonly>
+              </div>
+              <div class="reg-row">
+                <label>R3</label><input id="r3" value="0" readonly>
+              </div>
+            </div>
+            <div class="reg-row">
+              <label>PC</label><input id="pc" value="0001" readonly>
+            </div>
+            <div class="reg-row">
+              <label>IR</label><input id="ir" value="" readonly>
+            </div>
+            <div class="reg-row">
+              <label>MAR</label><input id="mar" value="" readonly>
+            </div>
+            <div class="reg-row">
+              <label>MDR</label><input id="mdr" value="" readonly>
+            </div>
+            <div class="reg-row">
+              <label>ACC</label><input id="acc" value="" readonly>
+            </div>
+          </div>
+          <div class="unit-columns">
+            <div class="unit control-unit">
+              <h3>Control Unit</h3>
+              <div id="controlUnitLog" class="unit-log">Waiting for instruction...</div>
+            </div>
+            <div class="unit alu-unit">
+              <h3>ALU</h3>
+              <div id="aluLog" class="unit-log">Ready...</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Task Record -->
+        <div class="card task-record">
+          <div class="task-record-header">
+            <h3>Task Record</h3>
+            <button id="clearLogsBtn" class="btn ghost">Clear Logs</button>
+          </div>
+          <div id="taskRecord" class="task-record-box"></div>
+        </div>
+      </div>
+<!-- Horizontal connecting lines from CPU to Data Memory -->
+<div id="cpuToDataRed" class="connect-line red-line"></div>
+<div id="cpuToDataYellow" class="connect-line yellow-line"></div>
+
+      <!-- RIGHT: Data Memory + Input -->
+      <div class="right-column">
+        <div class="card memory-card-panel">
+          <div class="panel-head">
+            <h3>Data Memory</h3>
+          </div>
+          <div class="table-wrapper">
+            <table class="memory-table" aria-live="polite">
+                <thead><tr><th>Address</th><th>Data</th><th>Action</th></tr></thead>
+              <tbody id="memoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Direct Memory Input Panel (from von.html) -->
+        <div class="card direct-memory-panel">
+          <h3>Data Memory Input</h3>
+          <input id="dataValueInput" placeholder="Data value (numeric)">
+          <div class="input-actions">
+            <button id="setDataBtn" class="btn">Set</button>
+            <button id="clearDataBtn" class="btn ghost">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Info Modal -->
+  <div id="infoModal" aria-hidden="true">
+    <button class="modal-close" id="infoClose">✖</button>
+    <h3>Harvard Architecture</h3>
+    <p>
+      Harvard architecture uses separate instruction and data memories with independent buses, enabling parallel access for improved performance.
+    </p>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" aria-hidden="true" class="modal-help">
+    <button class="modal-close" id="helpClose">✖</button>
+    <h3>Instruction Examples</h3>
+    <div class="help-content">
+      <p><b>MOV</b>: <code>MOV R1, #5</code> — move 5 into R1</p>
+      <p><b>ADD</b>: <code>ADD R1, R2, R3</code> — adds R2 + R3 → R1</p>
+      <p><b>LOAD</b>: <code>LOAD R1, 1000</code> — load memory[1000] → R1</p>
+      <p><b>STORE</b>: <code>STORE R1, 1001</code> — store R1 → memory[1001]</p>
+    </div>
+  </div>
+
+  <script src="harvard.js"></script>
+</body>
+</html>

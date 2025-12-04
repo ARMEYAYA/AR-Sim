@@ -1,0 +1,251 @@
+/* General Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* Header */
+header h1 {
+  font-size: 2.5rem;
+  color: #22d3ee;
+  font-weight: bold;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  margin-top: 10px;
+  margin-bottom: 40px;
+}
+/* Make header a flex container */
+.header-flex {
+  display: flex;
+  align-items: center;       /* Vertically center text and loader */
+  justify-content: center;   /* Center the entire header */
+  gap: 30px;                 /* Space between text and loader */
+  flex-wrap: wrap;           /* Wrap on small screens */
+  margin-bottom: 40px;
+}
+
+/* Ensure text block is left-aligned */
+.header-text {
+  text-align: center;
+}
+
+/* Optional: adjust loader size for header */
+.loader {
+  width: 3em;  /* smaller size for header */
+  height: 3em;
+}
+
+/* From Uiverse.io by Shoh2008 */ 
+.loader {
+  position: relative;
+  font-size: 16px;
+  width: 5.5em;
+  height: 5.5em;
+}
+
+.loader:before {
+  content: '';
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(45deg);
+  height: 100%;
+  width: 4px;
+  background: #fff;
+  left: 50%;
+  top: 50%;
+}
+
+.loader:after {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  bottom: 0.18em;
+  width: 1em;
+  height: 1em;
+  background-color: #FF4040;
+
+  border-radius: 15%;
+  animation: rollingRock 2.5s cubic-bezier(.79, 0, .47, .97) infinite;
+}
+
+@keyframes rollingRock {
+  0% {
+    transform: translate(0, -1em) rotate(-45deg)
+  }
+
+  5% {
+    transform: translate(0, -1em) rotate(-50deg)
+  }
+
+  20% {
+    transform: translate(1em, -2em) rotate(47deg)
+  }
+
+  25% {
+    transform: translate(1em, -2em) rotate(45deg)
+  }
+
+  30% {
+    transform: translate(1em, -2em) rotate(40deg)
+  }
+
+  45% {
+    transform: translate(2em, -3em) rotate(137deg)
+  }
+
+  50% {
+    transform: translate(2em, -3em) rotate(135deg)
+  }
+
+  55% {
+    transform: translate(2em, -3em) rotate(130deg)
+  }
+
+  70% {
+    transform: translate(3em, -4em) rotate(217deg)
+  }
+
+  75% {
+    transform: translate(3em, -4em) rotate(220deg)
+  }
+
+  100% {
+    transform: translate(0, -1em) rotate(-225deg)
+  }
+}
+      
+
+/* Card Container */
+.cards-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Individual Card */
+.card {
+  background-color: #1e293b;
+  border-radius: 16px;
+  width: 300px;
+  padding: 30px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* Icon Circle */
+.icon-circle {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.icon-circle img {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Hover glow by architecture type */
+.vonneumann:hover .icon-circle {
+  border-color: #38bdf8;
+  box-shadow: 0 0 20px #38bdf8;
+}
+
+.harvard:hover .icon-circle {
+  border-color: #4ade80;
+  box-shadow: 0 0 20px #4ade80;
+}
+
+.modified:hover .icon-circle {
+  border-color: #60a5fa;
+  box-shadow: 0 0 20px #60a5fa;
+}
+
+/* Glow the entire card */
+.vonneumann:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 25px #38bdf8;
+}
+
+.harvard:hover {
+  border-color: #4ade80;
+  box-shadow: 0 0 25px #4ade80;
+}
+
+.modified:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 0 25px #60a5fa;
+}
+
+/* Headings and Text */
+.card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #f1f5f9;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Button */
+.explore-btn {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+  background-color: #22d3ee;
+  color: #0f172a;
+  border-color: #22d3ee;
+}
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  max-width: 700px;
+}
+
+footer p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
